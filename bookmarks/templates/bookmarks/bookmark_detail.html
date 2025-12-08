@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ bookmark.title }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#667eea',
+                        secondary: '#764ba2',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gradient-to-br from-primary to-secondary min-h-screen p-5">
+    <div class="max-w-4xl mx-auto">
+        <!-- Back Link -->
+        <a href="{% url 'bookmark-list' %}"
+            class="inline-block text-white text-lg mb-5 hover:-translate-x-2 transition-transform duration-300">
+            ⬅️ Back to All Bookmarks
+        </a>
+
+        <!-- Card -->
+        <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+            <div class="h-2 bg-gradient-to-r from-primary to-secondary"></div>
+            <div class="p-10">
+                <h1 class="text-4xl font-bold text-gray-800 mb-6">{{ bookmark.title }}</h1>
+
+                <a href="{{ bookmark.url }}" target="_blank"
+                    class="inline-block bg-blue-50 text-primary text-lg px-6 py-4 rounded-xl hover:bg-primary hover:text-white transition-all duration-300 mb-8 break-all">
+                    🔗 {{ bookmark.url }}
+                </a>
+
+                <div
+                    class="bg-gradient-to-r from-blue-50 to-purple-50 p-6 rounded-xl border-l-4 border-primary space-y-4">
+                    <div class="flex items-center text-lg">
+                        <span class="font-bold text-gray-600 w-36">📂 Category:</span>
+                        <span
+                            class="bg-gradient-to-r from-primary to-secondary text-white px-5 py-2 rounded-full font-bold">
+                            {{ bookmark.get_category_display }}
+                        </span>
+                    </div>
+                    <div class="flex items-center text-lg">
+                        <span class="font-bold text-gray-600 w-36">📅 Created:</span>
+                        <span class="text-gray-800">{{ bookmark.created_at|date:"F d, Y g:i A" }}</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-4 mt-10">
+                    <a href="{% url 'bookmark-list' %}"
+                        class="bg-gray-500 text-white px-7 py-3.5 rounded-full font-bold hover:bg-gray-600 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+                        📋 Back to List
+                    </a>
+                    <a href="{% url 'bookmark-update' bookmark.pk %}"
+                        class="bg-green-500 text-white px-7 py-3.5 rounded-full font-bold hover:bg-green-600 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+                        ✏️ Edit
+                    </a>
+                    <a href="{% url 'bookmark-delete' bookmark.pk %}"
+                        class="bg-red-500 text-white px-7 py-3.5 rounded-full font-bold hover:bg-red-600 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+                        🗑️ Delete
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

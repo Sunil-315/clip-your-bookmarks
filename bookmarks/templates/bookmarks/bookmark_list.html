@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Bookmarks</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#667eea',
+                        secondary: '#764ba2',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gradient-to-br from-primary to-secondary min-h-screen p-5">
+    <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <header class="flex flex-wrap justify-between items-center gap-4 mb-10 bg-white p-8 rounded-2xl shadow-2xl">
+            <h1 class="text-4xl font-bold text-gray-800">📚 All Bookmarks</h1>
+            <div class="flex gap-3">
+                <a href="{% url 'home' %}"
+                    class="bg-white border-2 border-primary text-primary px-6 py-3 rounded-full font-bold hover:bg-primary hover:text-white transition-all duration-300 shadow-lg">
+                    🏠 Dashboard
+                </a>
+                <a href="{% url 'bookmark-create' %}"
+                    class="bg-gradient-to-r from-primary to-secondary text-white px-6 py-3 rounded-full font-bold hover:-translate-y-1 hover:shadow-xl transition-all duration-300 shadow-lg">
+                    ➕ Add Bookmark
+                </a>
+            </div>
+        </header>
+
+        {% if bookmarks %}
+        <!-- Bookmark Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+            {% for bookmark in bookmarks %}
+            <div
+                class="bg-white rounded-2xl shadow-2xl hover:-translate-y-3 hover:shadow-3xl transition-all duration-300 overflow-hidden">
+                <div class="h-2 bg-gradient-to-r from-primary to-secondary"></div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">{{ bookmark.title }}</h3>
+                    <a href="{{ bookmark.url }}" target="_blank"
+                        class="text-primary hover:underline break-all text-sm block mb-4">
+                        {{ bookmark.url }}
+                    </a>
+                    <div class="flex flex-wrap gap-3 mb-5">
+                        <span
+                            class="bg-gradient-to-r from-primary to-secondary text-white px-4 py-1.5 rounded-full text-xs font-bold">
+                            {{ bookmark.get_category_display }}
+                        </span>
+                        <span class="bg-gray-100 text-gray-600 px-4 py-1.5 rounded-full text-xs">
+                            📅 {{ bookmark.created_at|date:"M d, Y" }}
+                        </span>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="{% url 'bookmark-detail' bookmark.pk %}"
+                            class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-opacity-90 hover:-translate-y-0.5 transition-all">
+                            👁️ View
+                        </a>
+                        <a href="{% url 'bookmark-update' bookmark.pk %}"
+                            class="bg-green-500 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-green-600 hover:-translate-y-0.5 transition-all">
+                            ✏️ Edit
+                        </a>
+                        <a href="{% url 'bookmark-delete' bookmark.pk %}"
+                            class="bg-red-500 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-red-600 hover:-translate-y-0.5 transition-all">
+                            🗑️ Delete
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if is_paginated %}
+        <div class="bg-white p-5 rounded-2xl shadow-2xl flex flex-wrap justify-center items-center gap-3">
+            {% if page_obj.has_previous %}
+            <a href="?page=1"
+                class="bg-gray-100 text-primary px-4 py-2 rounded-lg font-medium hover:bg-primary hover:text-white transition-all">
+                ⏮️ First
+            </a>
+            <a href="?page={{ page_obj.previous_page_number }}"
+                class="bg-gray-100 text-primary px-4 py-2 rounded-lg font-medium hover:bg-primary hover:text-white transition-all">
+                ⬅️ Previous
+            </a>
+            {% endif %}
+
+            <span class="px-4 py-2 font-medium text-gray-700">
+                Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+            </span>
+
+            {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}"
+                class="bg-gray-100 text-primary px-4 py-2 rounded-lg font-medium hover:bg-primary hover:text-white transition-all">
+                Next ➡️
+            </a>
+            <a href="?page={{ page_obj.paginator.num_pages }}"
+                class="bg-gray-100 text-primary px-4 py-2 rounded-lg font-medium hover:bg-primary hover:text-white transition-all">
+                Last ⏭️
+            </a>
+            {% endif %}
+        </div>
+        {% endif %}
+        {% else %}
+        <!-- Empty State -->
+        <div class="bg-white p-16 rounded-2xl shadow-2xl text-center">
+            <div class="text-7xl mb-5 opacity-50">📭</div>
+            <p class="text-gray-500 text-xl mb-6">No bookmarks yet. Start by adding your first bookmark!</p>
+            <a href="{% url 'bookmark-create' %}"
+                class="inline-block bg-gradient-to-r from-primary to-secondary text-white px-8 py-4 rounded-full font-bold hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+                ➕ Add Your First Bookmark
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>

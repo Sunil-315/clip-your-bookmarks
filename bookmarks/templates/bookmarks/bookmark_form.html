@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if object %}Edit Bookmark{% else %}Create Bookmark{% endif %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#667eea',
+                        secondary: '#764ba2',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gradient-to-br from-primary to-secondary min-h-screen p-5 flex items-center justify-center">
+    <div class="w-full max-w-2xl">
+        <!-- Back Link -->
+        <a href="{% url 'bookmark-list' %}"
+            class="inline-block text-white text-lg mb-5 hover:-translate-x-2 transition-transform duration-300">
+            ⬅️ Back to Bookmarks
+        </a>
+
+        <!-- Card -->
+        <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+            <div class="h-2 bg-gradient-to-r from-primary to-secondary"></div>
+            <div class="p-10">
+                <h1 class="text-3xl font-bold text-gray-800 mb-8 text-center">
+                    {% if object %}✏️ Edit Bookmark{% else %}➕ Create New Bookmark{% endif %}
+                </h1>
+
+                <form method="post" class="space-y-6">
+                    {% csrf_token %}
+
+                    <!-- Title Field -->
+                    <div>
+                        <label for="id_title" class="block font-bold text-gray-700 mb-2 text-lg">
+                            📝 Title <span class="text-red-500">*</span>
+                        </label>
+                        {{ form.title }}
+                        {% if form.title.errors %}
+                        <div class="mt-2 p-3 bg-red-50 border-l-4 border-red-500 text-red-700 text-sm rounded">
+                            {{ form.title.errors }}
+                        </div>
+                        {% endif %}
+                        {% if form.title.help_text %}
+                        <div class="mt-1 text-gray-500 text-sm italic">{{ form.title.help_text }}</div>
+                        {% endif %}
+                    </div>
+
+                    <!-- URL Field -->
+                    <div>
+                        <label for="id_url" class="block font-bold text-gray-700 mb-2 text-lg">
+                            🔗 URL <span class="text-red-500">*</span>
+                        </label>
+                        {{ form.url }}
+                        {% if form.url.errors %}
+                        <div class="mt-2 p-3 bg-red-50 border-l-4 border-red-500 text-red-700 text-sm rounded">
+                            {{ form.url.errors }}
+                        </div>
+                        {% endif %}
+                        {% if form.url.help_text %}
+                        <div class="mt-1 text-gray-500 text-sm italic">{{ form.url.help_text }}</div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Category Field -->
+                    <div>
+                        <label for="id_category" class="block font-bold text-gray-700 mb-2 text-lg">
+                            📂 Category <span class="text-red-500">*</span>
+                        </label>
+                        {{ form.category }}
+                        {% if form.category.errors %}
+                        <div class="mt-2 p-3 bg-red-50 border-l-4 border-red-500 text-red-700 text-sm rounded">
+                            {{ form.category.errors }}
+                        </div>
+                        {% endif %}
+                        {% if form.category.help_text %}
+                        <div class="mt-1 text-gray-500 text-sm italic">{{ form.category.help_text }}</div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="flex gap-4 pt-4">
+                        <button type="submit"
+                            class="flex-1 bg-gradient-to-r from-primary to-secondary text-white px-8 py-4 rounded-full font-bold text-lg hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+                            {% if object %}💾 Update Bookmark{% else %}➕ Create Bookmark{% endif %}
+                        </button>
+                        <a href="{% url 'bookmark-list' %}"
+                            class="flex-1 bg-gray-500 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-600 hover:-translate-y-1 hover:shadow-xl transition-all duration-300 text-center">
+                            ❌ Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Style Django form inputs */
+        input[type="text"],
+        input[type="url"],
+        select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: #f9fafb;
+        }
+
+        input[type="text"]:focus,
+        input[type="url"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        select {
+            cursor: pointer;
+        }
+    </style>
+</body>
+
+</html>
